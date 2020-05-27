@@ -1,5 +1,8 @@
 **Note** that the USERNAME, the name of the CESM repository, and CASENAME must be decided by the user. REMOTE_NAME, GITHUB_LINK, and BRANCH_TO_CHECKOUT are decided either by the user or provided to them.
 
+***
+
+
 While logged into Casper, clone the directory with common files into your scratch directory. Also recommended to clone your CESM repository here as well.
 
 	cd /glade/scratch/USERNAME
@@ -25,11 +28,11 @@ If you are directly working on porting, this is the point where you are going to
 	git remote add REMOTE_NAME GITHUB_LINK
 	git fetch REMOTE_NAME
 
-This command should show the list of branches that you can now checkout locally.
+The results from the fetch command should show the list of branches that you can now checkout locally.
 
 	git checkout REMOTE_NAME/BRANCH_TO_CHECKOUT
 
-After the checkout, you should now see the most recent commit made to the branch just checked out. Now go up three directories to be at your CESM directory, and then go into `cime/scripts` for further steps.
+After the above checkout, you should now see the most recent commit made to the branch just checked out. Now go up three directories to be at your CESM directory, and then go into `cime/scripts` for further steps.
 
 	cd ../../..
 	cd cime/scripts.
@@ -38,8 +41,9 @@ Now we need to update the CIME repository and branch being used.
 
 	git remote add gddWork https://github.com/gdicker1/cime.git
 	git fetch gddWork
-	git checkout gddWork/addDAV
+	git checkout gddWork/add_DAV
 
+***
 
 **--- All steps after this point are case specific ---**
 
@@ -50,7 +54,7 @@ Now we need to update the CIME repository and branch being used.
 
 Copy over the PE layout file that dictates how threads are allocated for any runs submitted and then update XML variables to turn off a dependent job, reduce the amount of file writes performed, and update the walltime for the job.
 
-	cp /glade/scratch/USERNAME/MOM6_WorldShared/MachPes/env_mach_1n_Casper
+	cp /glade/scratch/USERNAME/MOM6_WorldShared/MachPes/env_mach_1n_Casper ./env_mach_pes.xml
 	./xmlchange DOUT_S=False
 	./xmlchange OCN_DIAG_MODE=none
 	./xmlchange OCN_DIAG_SECTIONS=False
@@ -60,9 +64,9 @@ Then, insert the line `<arg flag="--reservation=TDD_4xV100"/>` between after lin
 
 	./case.setup --reset
 
-If you run ./preview_run at this point you should look at the CASE INFO section to verify there is 1 node and 36 threads being utilized. You should also look at the SUBMIT CMD section to confirm you are using reservation NTDD0002 and requesting 1.5 hours (01:30:00) for the walltime.
+If you run `./preview_run` at this point you should look at the CASE INFO section to verify there is 1 node and 36 total tasks. You should also look at the SUBMIT CMD section to confirm you are using reservation NTDD0002 and requesting 1.5 hours (01:30:00) for the walltime.
 
-Now build MOM6, this process can take about 5 to 10 minutes. It is recommended to request an interactive session to reduce the amount of load put on the login node.
+Now build MOM6, this process can take about 5 to 10 minutes. It can be helpful to request an interactive session to reduce the amount of load put on the login node.
 
 	./case.build
 
@@ -85,6 +89,8 @@ You can cancel running jobs with
 	scancel JOBNUM
 	qdel JOBNUM
 	
-Whether you're on Cheyenne or Casper, you can check `run.CASENAME` in your case directory to see if a run finished correctly or not. You should also check `cesm.log.JOBNUM` and `logfile.000000.out` in your `/glade/scratch/USERNAME/CASENAME/run` directory.
+Whether you're on Cheyenne or Casper, you can check `run.CASENAME` in your case directory to see if a run finished correctly or not. You should also check `cesm.log.JOBNUM` and `logfile.000000.out` in your `/glade/scratch/USERNAME/CASENAME/run` directory. 
+
+Most relevant timing info can be found in the `logfile.000000.out`. Some extra info can be found in your case directory (the one with case.submit, case.build, etc in it) in the `timing/cesm_timing.CASENAME` file.
 
 You can also check the build log (bldlog) files in `/glade/scratch/USERNAME/CASENAME/bld` for info about how each part was compiled (especially the ocn.bldlog file). If a build is successful, the bldlog files will end in `.gz`, but can still be viewed with Vim.
