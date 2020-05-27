@@ -87,3 +87,5 @@ Whether you're on Cheyenne or Casper, you can check `run.CASENAME` in your case 
 Most relevant timing info can be found in the `logfile.000000.out`. Some extra info can be found in your case directory (the one with case.submit, case.build, etc in it) in the `timing/cesm_timing.CASENAME` file.
 
 You can also check the build log (bldlog) files in `/glade/scratch/USERNAME/CASENAME/bld` for info about how each part was compiled (especially the ocn.bldlog file). If a build is successful, the bldlog files will end in `.gz`, but can still be viewed with Vim.
+
+Within your case directory and `cime/scripts` directory, the functions there (e.g. xmlquery, create_newcase, case.setup) are well documented and can be run with the `--help` command to learn more about them.
