@@ -74,20 +74,13 @@ After the build finishes you can submit a run with
 
 	./case.submit
 
+***
+
 **--- Other Useful Info ---**
 
-On Casper you can check a submitted job's status with
-
-	squeue -u USERNAME
-
-and on Cheyenne with
-
-	qstat -u USERNAME
+On Casper you can check a submitted job's status with `squeue -u USERNAME` and on Cheyenne with `qstat -u USERNAME`.
 	
-You can cancel running jobs with
-
-	scancel JOBNUM
-	qdel JOBNUM
+You can cancel running jobs with `scancel JOBNUM` or `qdel JOBNUM` depending on your system.
 	
 Whether you're on Cheyenne or Casper, you can check `run.CASENAME` in your case directory to see if a run finished correctly or not. You should also check `cesm.log.JOBNUM` and `logfile.000000.out` in your `/glade/scratch/USERNAME/CASENAME/run` directory. 
 
