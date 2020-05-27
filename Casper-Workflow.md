@@ -84,7 +84,7 @@ On Casper you can check a submitted job's status with `squeue -u USERNAME` and o
 	
 You can cancel running jobs with `scancel JOBNUM` or `qdel JOBNUM` depending on your system.
 	
-Whether you're on Cheyenne or Casper, you can check `run.CASENAME` in your case directory to see if a run finished correctly or not. You should also check `cesm.log.JOBNUM` and `logfile.000000.out` in your `/glade/scratch/USERNAME/CASENAME/run` directory. 
+Whether you're on Cheyenne or Casper, you can check `run.CASENAME` in your case directory to see if a run finished correctly or not. If you see `resubmit_num 0` at the end and no `ERROR` message directing you to a log file, the run was most likely successful. You should also check `cesm.log.JOBNUM` and `logfile.000000.out` in your `/glade/scratch/USERNAME/CASENAME/run` directory, there should be timing info at the bottom if a run was successful.
 
 Most relevant timing info can be found in the `logfile.000000.out`. Some extra info can be found in your case directory (the one with case.submit, case.build, etc in it) in the `timing/cesm_timing.CASENAME` file.
 
