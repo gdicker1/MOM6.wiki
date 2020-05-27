@@ -1,7 +1,7 @@
 **Note** that the USERNAME, the name of the CESM repository, and CASENAME must be decided by the user. REMOTE_NAME, GITHUB_LINK, and BRANCH_TO_CHECKOUT are decided either by the user or provided to them.
 
 ***
-
+# Setting up CESM
 
 While logged into Casper, clone the directory with common files into your scratch directory. Also recommended to clone your CESM repository here as well.
 
@@ -45,6 +45,8 @@ Now we need to update the CIME repository and branch being used.
 
 ***
 
+# Case Creating & Setup
+
 **--- All steps after this point are case specific ---**
 
  Start off by creating a new case using the T62_t061 resolution, the CMOM component set, and the NTDD0002 project code.
@@ -76,7 +78,7 @@ After the build finishes you can submit a run with
 
 ***
 
-**--- Other Useful Info ---**
+# Other Useful Info
 
 On Casper you can check a submitted job's status with `squeue -u USERNAME` and on Cheyenne with `qstat -u USERNAME`.
 	
