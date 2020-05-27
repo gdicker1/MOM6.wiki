@@ -70,7 +70,8 @@ After the build finishes you can submit a run with
 
 	./case.submit
 
---- Other Useful Info ----
+**--- Other Useful Info ---**
+
 On Casper you can check a submitted job's status with
 
 	squeue -u USERNAME
