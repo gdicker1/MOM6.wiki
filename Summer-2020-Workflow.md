@@ -1,6 +1,8 @@
-Clone the directory with common files into your scratch directory. Also recommend to clone your CESM repo here as well.
+**Note** that the USERNAME, the name of the CESM repository, and CASENAME must be decided by the user. REMOTE_NAME, GITHUB_LINK, and BRANCH_TO_CHECKOUT are decided either by the user or provided to them.
 
-	cd /glade/scratch/USERNAME # for scratch directory
+Clone the directory with common files into your scratch directory. Also recommended to clone your CESM repository here as well.
+
+	cd /glade/scratch/USERNAME
 	git clone https://github.com/BrileyJ/MOM6_WorldShared.git
 
 Clone CESM while checking out a specific branch and checkout external repos.
@@ -8,7 +10,7 @@ Clone CESM while checking out a specific branch and checkout external repos.
 	git clone -b cesm2_2_alpha04d_mom6 https://github.com/ESCOMP/CESM.git
 	(cd CESM/; ./manage_externals/checkout_externals -o)
 
-May have to cancel part way through due to lack of access to a sub-repo of CAM
+You may have to cancel part way through due to lack of access to a sub-repo of CAM
 
 Navigate to the mom directory and checkout the most recent version of the master branch of MOM_Interface
 
@@ -32,7 +34,7 @@ After the checkout, you should now see the most recent commit made to the branch
 	cd ../../..
 	cd cime/scripts.
 
-Now we need to update the CIME repo and branch being used.
+Now we need to update the CIME repository and branch being used.
 
 	git remote add gddWork https://github.com/gdicker1/cime.git
 	git fetch gddWork
