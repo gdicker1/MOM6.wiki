@@ -1,6 +1,6 @@
 **Note** that the USERNAME, the name of the CESM repository, and CASENAME must be decided by the user. REMOTE_NAME, GITHUB_LINK, and BRANCH_TO_CHECKOUT are decided either by the user or provided to them.
 
-Clone the directory with common files into your scratch directory. Also recommended to clone your CESM repository here as well.
+While logged into Casper, clone the directory with common files into your scratch directory. Also recommended to clone your CESM repository here as well.
 
 	cd /glade/scratch/USERNAME
 	git clone https://github.com/BrileyJ/MOM6_WorldShared.git
