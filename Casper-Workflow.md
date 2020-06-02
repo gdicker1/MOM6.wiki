@@ -20,7 +20,7 @@ Navigate to the mom directory and checkout the most recent version of the master
 	cd CESM/components/mom/
 	git checkout origin/master
 
-If you run git log right now, you should have `commit: 26e798cc8b93378f8a4d5163adf4d6c1099ac488`
+If you run git log right now, you should at least have `commit: 26e798cc8b93378f8a4d5163adf4d6c1099ac488` and some newer commits.
 	
 If you are directly working on porting, this is the point where you are going to get your fork of the MOM6 repo and the branch you are working on. For other work, you should have some repository and branch name combination given to you.
 
