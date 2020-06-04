@@ -70,7 +70,8 @@ If you run `./preview_run` at this point you should look at the `CASE INFO` sect
 
 Now build MOM6, this process can take about 5 to 10 minutes. It can be helpful to request an interactive session to reduce the amount of load put on the login node.
 
-	./case.build
+	./case.build --skip-provenance-check
+
 
 After the build finishes you can submit a run with
 
