@@ -1,15 +1,21 @@
-This guide demonstrates how to build and run the standalone MOM6 and some of the test cases given in [MOM6 Examples](https://github.com/NCAR/MOM6-examples). Sample build and submission scripts are given below in [Sample Scripts](#sample-scripts) or in our [MOM6 World Shared](github.com/BrileyJ/MOM6_WorldShared) (which you may need to request access too) along with the template Makefile for PGI on Casper. 
+This guide demonstrates how to build and run the standalone MOM6 and some of the test cases given in [MOM6 Examples](https://github.com/NCAR/MOM6-examples). Sample build and submission scripts are given below in [Sample Scripts](#sample-scripts) or in our [MOM6_WorldShared](github.com/BrileyJ/MOM6_WorldShared) (which you may need to request access too) along with the template Makefile for PGI on Casper. 
 
 ### Guide
 After creating your own fork of MOM6-examples, clone it into a desired directory
 
     git clone {LINK_TO_YOUR_REPO} --recursive
+    cd MOM6-examples
 
 Once there, if you haven't pushed this change already, modify `.gitmodules` and change the URL for MOM6 to point to your repo. Synchronize the change with
 
     git submodule sync --recursive
 
+Make sure your MOM6_WorldShared is up to date (`git fetch --all && git pull` will do it), and copy over the Makefile template, build script, and run script
+   cp {PATH_TO_MOM6_WORLDSHARED}/StandAlone/Casper/casper-pgi.mk ./
+   cp {PATH_TO_MOM6_WORLDSHARED}/StandAlone/Casper/casper_create_build_make.sh ./
+   cp {PATH_TO_MOM6_WORLDSHARED}/StandAlone/Casper/casper_submit.sh ./
 
+Make sure you modify the `BASE_DIR` variable in the build and run scripts. You can modify the `TEST` variable in the runscript to any of the options in `MOM6-examples/ocean-only`.
 
 ### Sample Scripts 
 Below is a sample build script that can also be submitted to the queue on Casper. This will create a MOM6 executable called `mom.exe` in your `build/pgi/ocean_only/repro/`. You can soft-link this executable in a test you want to run, or you can give the path to the executable in the `mpirun` command of your submit script.
