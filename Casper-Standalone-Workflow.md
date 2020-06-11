@@ -11,11 +11,12 @@ Once there, if you haven't pushed this change already, modify `.gitmodules` and 
     git submodule sync --recursive
 
 Make sure your MOM6_WorldShared is up to date (`git fetch --all && git pull` will do it), and copy over the Makefile template, build script, and run script
+
    cp {PATH_TO_MOM6_WORLDSHARED}/StandAlone/Casper/casper-pgi.mk ./
    cp {PATH_TO_MOM6_WORLDSHARED}/StandAlone/Casper/casper_create_build_make.sh ./
    cp {PATH_TO_MOM6_WORLDSHARED}/StandAlone/Casper/casper_submit.sh ./
 
-Make sure you modify the `BASE_DIR` variable in the build and run scripts. You can modify the `TEST` variable in the runscript to any of the options in `MOM6-examples/ocean-only`.
+Make sure you modify the `BASE_DIR` variable in the build and run scripts. You can modify the `TEST` variable in the run script to any of the options in `MOM6-examples/ocean-only`.
 
 ### Sample Scripts 
 Below is a sample build script that can also be submitted to the queue on Casper. This will create a MOM6 executable called `mom.exe` in your `build/pgi/ocean_only/repro/`. You can soft-link this executable in a test you want to run, or you can give the path to the executable in the `mpirun` command of your submit script.
