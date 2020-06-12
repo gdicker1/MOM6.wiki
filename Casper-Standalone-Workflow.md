@@ -12,16 +12,16 @@ Once there, if you haven't pushed this change already, modify `.gitmodules` and 
 
 Make sure your MOM6_WorldShared is up to date (`git fetch --all && git pull` will do it), and copy over the Makefile template, build script, and run script
 
-   cp {PATH_TO_MOM6_WORLDSHARED}/StandAlone/Casper/casper-pgi.mk ./
-   cp {PATH_TO_MOM6_WORLDSHARED}/StandAlone/Casper/casper_create_build_make.sh ./
-   cp {PATH_TO_MOM6_WORLDSHARED}/StandAlone/Casper/casper_submit.sh ./
+    cp {PATH_TO_MOM6_WORLDSHARED}/StandAlone/Casper/casper-pgi.mk ./
+    cp {PATH_TO_MOM6_WORLDSHARED}/StandAlone/Casper/casper_create_build_make.sh ./
+    cp {PATH_TO_MOM6_WORLDSHARED}/StandAlone/Casper/casper_submit.sh ./
 
 You can modify the `TEST` variable in the run script to any of the options in `MOM6-examples/ocean-only`.
 
-*NOTE:* Make sure you modify the `BASE_DIR` variable in the build and run scripts to point to the correct path for your case. Also, the build script can be run directly or by submitting it to the scheduler with `sbatch casper_create_build_make.sh`. The run script can _only_ be submmitted with `sbatch casper_submit.sh`.
+_**NOTE:**_ Make sure you modify the `BASE_DIR` variable in the build and run scripts to point to the correct path for your case. Also, the build script can be run directly or by submitting it to the scheduler with `sbatch casper_create_build_make.sh`. The run script can _only_ be submmitted with `sbatch casper_submit.sh`. MOM6 will write some useful information to `logfile.000000.out` in the corresponding test directory while stdout and stderr from the job will be written to the `MOM6.log.{JOBNUM}.out`.
 
 ### Sample Scripts 
-Below is a sample build script that can also be submitted to the queue on Casper. This will create a MOM6 executable called `mom.exe` in your `build/pgi/ocean_only/repro/`. You can soft-link this executable in a test you want to run, or you can give the path to the executable in the `mpirun` command of your submit script.
+Below is a sample build script that can also be submitted to the queue on Casper. This will create a MOM6 executable called `mom.exe` in your `BLD_OCN` directory. You can soft-link this executable in a test you want to run, or you can give the path to the executable in the `mpirun` command of your submit script.
 
     #!/bin/bash -l
     # Batch directives
@@ -79,7 +79,7 @@ A sample submission script is shown below. There will be a `MOM6.log.{JOBNUM}.ou
     #SBATCH --ntasks-per-node=36
     #SBATCH --account NTDD0002
     #SBATCH --partition=dav
-    ###SBATCH --reservation=TDD_gp100_2
+    ###SBATCH --reservation=TDD_4xV100
     #SBATCH --time=00:15:00
     #SBATCH --output=MOM6.log.%j.out
     #SBATCH --job-name=bnchmk_MOM6
